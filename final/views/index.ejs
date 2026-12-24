@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="shop-page">
+  <%- include('partials/header') %>
+  <main class="shop-main">
+    <div class="shop-header">
+      <h1>Shop Tesla</h1>
+      <form class="search-panel" method="get" action="/">
+        <div>
+          <label for="q">Search</label>
+          <input id="q" name="q" value="<%= q %>" placeholder="Search products">
+        </div>
+        <div>
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach(function(item) { %>
+              <option value="<%= item %>" <%= category === item ? 'selected' : '' %>><%= item %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort</label>
+          <select id="sort" name="sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          </select>
+        </div>
+        <button type="submit">Apply</button>
+      </form>
+      <p class="search-summary">
+        <%= total === 0 ? 'No products match your search' : `Showing ${showing} of ${total} products` %>
+      </p>
+    </div>
+    <% if (total === 0) { %>
+      <% if (q === '' && category === '') { %>
+        <div class="empty-state">No products available</div>
+      <% } else { %>
+        <div class="empty-state">No products match your search</div>
+      <% } %>
+    <% } else { %>
+      <div class="product-grid">
+        <% products.forEach(function(product) { %>
+          <a class="product-card" href="/products/<%= product._id %>">
+            <img src="<%= product.image || '/public/images/model-3.jpg' %>" alt="<%= product.name %>">
+            <div class="product-card-body">
+              <h2><%= product.name %></h2>
+              <p class="product-category"><%= product.category %></p>
+              <p class="product-price">$<%= Number(product.price).toFixed(2) %></p>
+              <% if (product.stock === 0) { %>
+                <span class="stock-label out">Out of stock</span>
+              <% } else if (product.stock < lowStockLimit) { %>
+                <span class="stock-label low">Low stock</span>
+              <% } %>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+      <nav class="pagination" aria-label="Product pages">
+        <% const base = `?q=${encodeURIComponent(q)}&category=${encodeURIComponent(category)}&sort=${encodeURIComponent(sort)}&page=`; %>
+        <% if (page > 1) { %><a class="wide" href="/<%= base %><%= page - 1 %>">Previous</a><% } %>
+        <% for (let number = 1; number <= lastPage; number++) { %>
+          <% if (number === page) { %><span class="current" aria-current="page"><%= number %></span>
+          <% } else { %><a href="/<%= base %><%= number %>"><%= number %></a><% } %>
+        <% } %>
+        <% if (page < lastPage) { %><a class="wide" href="/<%= base %><%= page + 1 %>">Next</a><% } %>
+      </nav>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="shop-page">
+  <%- include('partials/header') %>
+  <main class="shop-main">
+    <article class="detail-card">
+      <img src="<%= product.image || '/public/images/model-3.jpg' %>" alt="<%= product.name %>">
+      <div class="detail-content">
+        <p class="product-category"><%= product.category %></p>
+        <h1><%= product.name %></h1>
+        <p class="product-price">$<%= Number(product.price).toFixed(2) %></p>
+        <p class="detail-description"><%= product.description %></p>
+        <span class="stock-label <%= product.stock === 0 ? 'out' : '' %>">
+          <%= product.stock === 0 ? 'Out of stock' : 'In stock' %>
+        </span>
+      </div>
+    </article>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

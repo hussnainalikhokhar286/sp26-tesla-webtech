@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="shop-page">
+  <%- include('../partials/header') %>
+  <main class="shop-main">
+    <div class="admin-card login-card">
+      <h1>Admin login</h1>
+      <% if (errors.length) { %>
+        <div class="error-list">
+          <% errors.forEach(function(error) { %><p><%= error %></p><% }) %>
+        </div>
+      <% } %>
+      <form method="post" action="/admin/login">
+        <div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <button class="submit-button" type="submit">Log in</button>
+      </form>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

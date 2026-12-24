@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body class="shop-page">
+  <%- include('../partials/header') %>
+  <main class="shop-main">
+    <div class="admin-shell">
+      <% if (successMessages.length) { %>
+        <div class="flash"><%= successMessages.join(' ') %></div>
+      <% } %>
+      <div class="admin-card">
+        <div class="admin-actions" style="justify-content:space-between;margin-bottom:18px">
+          <h1>Admin Products</h1>
+          <div>
+            <a class="small-button" href="/admin/products/new">Add Product</a>
+            <form method="post" action="/admin/logout" style="display:inline">
+              <button class="small-button" type="submit">Logout</button>
+            </form>
+          </div>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+          <tbody>
+            <% products.forEach(function(product) { %>
+              <tr>
+                <td><%= product.name %></td>
+                <td><%= product.category %></td>
+                <td>$<%= Number(product.price).toFixed(2) %></td>
+                <td><%= product.stock %></td>
+                <td>
+                  <div class="admin-actions">
+                    <a class="small-button" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                    <form method="post" action="/admin/products/<%= product._id %>/delete" onsubmit="return confirm('Delete this product?')">
+                      <button class="small-button danger" type="submit">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
